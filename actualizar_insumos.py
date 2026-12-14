@@ -122,6 +122,18 @@ def merge_rows(rows):
         merged[k]={**merged.get(k,{}),**r}
     return list(merged.values())
 
+def crop_order(prefix,previous,week):
+    if prefix=='es':
+        missing=[r for r in CROPS if not previous.get(prefix+'-'+r[1])]
+        # Maize timed out in revision 1: do not let it block other missing crops.
+        missing.sort(key=lambda r:r[0]=='Maíz')
+        known=[r for r in CROPS if r not in missing]
+        if known:
+            shift=week%len(known);known=known[shift:]+known[:shift]
+        return missing+known
+    shift=week%len(CROPS)
+    return CROPS[shift:]+CROPS[:shift]
+
 def run_sources(base,old):
     prior=old.get('rows',[]);previous={};results=[];status=[];success=0
     for r in prior:previous.setdefault(source_id(r),[]).append(r)
@@ -164,20 +176,22 @@ def run_sources(base,old):
     source('fd','Florimond Desprez',FD,lambda:commercial_fetch(FD,parse_fd),'commercial')
     source('platero','Hermanos Platero Maté',HPM,lambda:commercial_fetch(HPM,parse_hpm),'commercial')
     status.append(dict(id='agroquimes',name='Agroquimes',url=AGRO,status='no_individual_public_sheets',count=0,detail='Fabricación a medida: no se dispone de fichas individuales verificadas.'))
-    # Each crop is a separate snapshot. Rotate the first crop to progressively expand coverage.
-    week=datetime.date.today().isocalendar().week; priority=[r for r in CROPS if r[0] in ('Cebada','Colza','Veza')]; other=[r for r in CROPS if r not in priority]; shift=week%len(other); order=priority+other[shift:]+other[:shift]
+    # Each crop is an independent snapshot. Fetch missing national crops before
+    # refreshing successful ones, rather than always spending the budget on those.
+    week=datetime.date.today().isocalendar().week
     try:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:
             browser=pw.chromium.launch(headless=True);page=browser.new_page();page.set_default_timeout(5000)
             for prefix,label,url,kind in [('es','MAPA variedades',NATIONAL,'official-es'),('eu','Catálogo UE',EU,'official-eu')]:
-                until=time.monotonic()+240
+                until=time.monotonic()+(420 if prefix=='es' else 240)
+                order=crop_order(prefix,previous,week)
                 for crop,code,latin in order:
                     sid=prefix+'-'+code
                     if time.monotonic()>until:
                         rows=previous.get(sid,[]);results.extend(rows);status.append(dict(id=sid,name=label+' · '+crop,url=url,status='previous' if rows else 'pending',count=len(rows),lastDate=max((r.get('sourceDate','') for r in rows),default='')));continue
                     def getcrop():
-                        limit=min(until,time.monotonic()+65)
+                        limit=min(until,time.monotonic()+(110 if prefix=='es' else 65))
                         if prefix=='eu':return eu_index(page,crop,code,limit)
                         first=discover_national(page,crop);rows=national_pages(first,soup,limit)
                         if any(not species_matches(r['species'],crop) for r in rows):raise ValueError('Especie MAPA no coincide con la solicitada')
