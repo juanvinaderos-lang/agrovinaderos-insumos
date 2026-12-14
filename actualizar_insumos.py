@@ -72,23 +72,39 @@ def parse_nutrients(html):
                 if (k=='density' and 0<n<=5) or (k!='density' and 0<=n<=100):out[k]=n
     return out
 
-def lg_index():
-    # Manufacturer variety indexes: no assumption about bag size or certification.
-    out=[]
-    for path,species in [('colza','Colza'),('maiz-grano','Maíz'),('girasol','Girasol')]:
-        url=f'https://www.lgseeds.es/cultivos/{path}/';page=soup(url);seen=set()
-        for a in page.find_all('a',href=True):
-            link=urllib.parse.urljoin(url,a['href']);u=urllib.parse.urlparse(link)
-            if u.hostname not in ['www.lgseeds.es','lgseeds.es'] or u.scheme!='https' or not re.fullmatch(r'/(?:products/|cultivos/)?'+path+r'/[^/]+/?',u.path):continue
-            name=text(a)
-            # Select product links whose visible text gives a short, identifiable variety name.
-            if not name or len(name)>65 or '\n' in name or not re.fullmatch(r'[\w .+®-]{2,65}',name) or name.lower() in ['ver más','más información','ficha técnica','ver ficha','descargar','ver variedad','más variedades']:continue
-            if not re.search(r'\bLG\b',name,re.I):continue
-            if link in seen:continue
-            seen.add(link);out.append(dict(category='Semillas',name=name,variety=name,species=species,manufacturer='Semillas LG',sourceUrl=link,technicalRef=link,sourceDate=TODAY))
-        if len(seen)<3: raise ValueError('No se ha podido identificar índice LG '+species)
-        time.sleep(.4)
+def lg_index(path,species,html=None):
+    # The live diagnostic confirms the colza index presents varieties as headings,
+    # not necessarily as linked names or links with a fixed path.
+    url=f'https://www.lgseeds.es/cultivos/{path}/';page=html if html is not None else soup(url);seen=set();out=[]
+    for h in page.find_all(['h2','h3','h4']):
+        name=re.sub(r'\s*[–—-]\s*Novedad\s*$','',text(h),flags=re.I).strip()
+        if not re.fullmatch(r'LG\s+[\w .+®-]{2,50}',name,re.I):continue
+        key=norm(name)
+        if key in seen:continue
+        seen.add(key);link=url
+        a=h.find('a',href=True) or h.find_parent('a',href=True)
+        if a:
+            u=urllib.parse.urljoin(url,a['href']);parsed=urllib.parse.urlparse(u)
+            if parsed.scheme=='https' and parsed.hostname in ('www.lgseeds.es','lgseeds.es','semillasonline.lgseeds.es'):link=u
+        out.append(dict(category='Semillas',name=name,variety=name,species=species,manufacturer='Semillas LG',sourceUrl=link,technicalRef=link,sourceDate=TODAY))
+    if len(out)<3:raise ValueError('No se ha podido identificar índice LG '+species)
     return out
+
+def commercial_fetch(url,parser):
+    try:return parser(soup(url))
+    except Exception as first:
+        print('HTML directo no reconocido:',url,str(first)[:150],flush=True)
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True)
+            try:
+                page=browser.new_page();page.goto(url,wait_until='domcontentloaded',timeout=20000);page.wait_for_timeout(1200)
+                html=BeautifulSoup(page.content(),'html.parser')
+                try:return parser(html)
+                except Exception:
+                    print('Cabeceras',url,[text(h)[:60] for h in html.select('h1,h2,h3,h4')][:24],flush=True)
+                    raise
+            finally:browser.close()
 
 from variedades65 import (NATIONAL,EU,FD,HPM,AGRO,CROPS,parse_fd,parse_hpm,discover_national,national_pages,eu_index,species_matches,norm)
 
@@ -114,6 +130,7 @@ def run_sources(base,old):
         try:
             rows=fn()
             if not rows:raise ValueError('Fuente sin filas verificables')
+            if kind=='commercial' and len(previous.get(id,[]))>=10 and len(rows)<len(previous[id])*.6:raise ValueError('Índice comercial reducido inesperadamente; se conserva anterior')
             rows=[{**r,'sourceId65':id,'sourceKind65':kind} for r in rows];state='ok';success+=1;err=''
         except Exception as e:
             rows=[{**r,'sourceId65':id,'sourceKind65':kind} for r in previous.get(id,[])];state='previous' if rows else 'unavailable';err=str(e)[:250];print(f'::warning::{label}: {err}',file=sys.stderr)
@@ -137,18 +154,24 @@ def run_sources(base,old):
             time.sleep(.25)
         return rows
     source('fertilizers','Registro MAPA de fertilizantes',FERT,fert,'official-fertilizer')
-    source('lg','Semillas LG','https://www.lgseeds.es/',lg_index,'commercial')
-    source('fd','Florimond Desprez',FD,lambda:parse_fd(soup(FD)),'commercial')
-    source('platero','Hermanos Platero Maté',HPM,lambda:parse_hpm(soup(HPM)),'commercial')
+    # Independent LG sources: one failed crop no longer discards successful colza.
+    for path,species in [('colza','Colza'),('maiz-grano','Maíz'),('girasol','Girasol')]:
+        sid='lg-'+path;url=f'https://www.lgseeds.es/cultivos/{path}/'
+        if sid not in previous:previous[sid]=[r for r in previous.get('lg',[]) if norm(r.get('species',''))==norm(species)]
+        source(sid,'Semillas LG · '+species,url,lambda:commercial_fetch(url,lambda html:lg_index(path,species,html)),'commercial')
+    # Retain legacy LG rows not belonging to one of these snapshots.
+    results.extend(r for r in previous.get('lg',[]) if norm(r.get('species','')) not in ('colza','maiz','girasol'))
+    source('fd','Florimond Desprez',FD,lambda:commercial_fetch(FD,parse_fd),'commercial')
+    source('platero','Hermanos Platero Maté',HPM,lambda:commercial_fetch(HPM,parse_hpm),'commercial')
     status.append(dict(id='agroquimes',name='Agroquimes',url=AGRO,status='no_individual_public_sheets',count=0,detail='Fabricación a medida: no se dispone de fichas individuales verificadas.'))
     # Each crop is a separate snapshot. Rotate the first crop to progressively expand coverage.
-    week=datetime.date.today().isocalendar().week; order=CROPS[week%len(CROPS):]+CROPS[:week%len(CROPS)]
+    week=datetime.date.today().isocalendar().week; priority=[r for r in CROPS if r[0] in ('Cebada','Colza','Veza')]; other=[r for r in CROPS if r not in priority]; shift=week%len(other); order=priority+other[shift:]+other[:shift]
     try:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:
             browser=pw.chromium.launch(headless=True);page=browser.new_page();page.set_default_timeout(5000)
             for prefix,label,url,kind in [('es','MAPA variedades',NATIONAL,'official-es'),('eu','Catálogo UE',EU,'official-eu')]:
-                until=time.monotonic()+180
+                until=time.monotonic()+240
                 for crop,code,latin in order:
                     sid=prefix+'-'+code
                     if time.monotonic()>until:

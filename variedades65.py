@@ -12,7 +12,7 @@ HPM='https://hermanosplatero.es/variedades/'
 AGRO='https://www.agroquimes.es/productos.html'
 BATLLE='https://profesional.semillasbatlle.com/leguminosas/veza-sativa/prontivesa/'
 # Species labels used in the public national search and official EU UPOV dropdown.
-CROPS=[('Cebada','HORDE_VUL','Hordeum vulgare'),('Colza','BRASS_NAP_NUS','Brassica napus'),('Veza','VICIA_SAT','Vicia sativa'),('Trigo blando','TRITI_AES','Triticum aestivum'),('Trigo duro','TRITI_TUR_DUR','Triticum durum'),('Maíz','ZEAAA_MAY_GMA','Zea mays'),('Patata','SOLAN_TUB','Solanum tuberosum'),('Girasol','HELAN_ANN','Helianthus annuus'),('Avena','AVENA_SAT','Avena sativa'),('Guisante','PISUM_SAT','Pisum sativum'),('Triticale','TRITL','Triticosecale'),('Remolacha azucarera','BETAA_VUL_GVS','Beta vulgaris Sugar Beet Group'),('Alfalfa','MEDIC_SAT','Medicago sativa'),('Garbanzo','CICER_ARI','Cicer arietinum')]
+CROPS=[('Cebada','HORDE_VUL','Hordeum vulgare'),('Colza','BRASS_NAP_NUS','Brassica napus'),('Veza','VICIA_SAT','Vicia sativa'),('Trigo blando','TRITI_AES','Triticum aestivum'),('Trigo duro','TRITI_TUR_DUR','Triticum durum'),('Maíz','ZEAAA_MAY_GMA','Zea mays'),('Patata','SOLAN_TUB','Solanum tuberosum'),('Girasol','HLNTS_ANN','Helianthus annuus'),('Avena','AVENA_SAT','Avena sativa'),('Guisante','PISUM_SAT','Pisum sativum'),('Triticale','TRITL','Triticosecale'),('Remolacha azucarera','BETAA_VUL_GVS','Beta vulgaris Sugar Beet Group'),('Alfalfa','MEDIC_SAT','Medicago sativa'),('Garbanzo','CICER_ARI','Cicer arietinum')]
 
 def txt(e):return ' '.join(e.stripped_strings)
 def norm(s):return re.sub(r'[^a-z0-9]','', ''.join(c for c in unicodedata.normalize('NFD',str(s).lower()) if unicodedata.category(c)!='Mn'))
@@ -59,7 +59,7 @@ def national_pages(first,soup,deadline):
 
 def species_matches(label,crop):
     a,b=norm(label),norm(crop)
-    return a==b or (b=='veza' and a in ('vezacomun','vezasativa','viciasativa')) or (b=='colza' and a in ('colzanabina','colzaoleaginosa'))
+    return a==b or a in {'veza':('vezacomun','vezasativa','viciasativa','viciasatival'), 'colza':('colzanabina','colzaoleaginosa','brassicanapus','brassicanapusl'), 'cebada':('hordeumvulgare','hordeumvulgarel'), 'maiz':('zeamays','zeamaysl'), 'patata':('solanumtuberosum','solanumtuberosuml'), 'girasol':('helianthusannuus','helianthusannuusl')}.get(b,())
 
 def find_national_link(page,crop):
     for a in page.locator('a[href*="ResBusVariedades.aspx"]').all():
@@ -71,41 +71,31 @@ def find_national_link(page,crop):
     return None
 
 def discover_national(page,crop):
-    """Use the public search form; never invent numeric species IDs. Selector
-    discovery is experimental and may require adjustment to the live website."""
-    page.goto(NATIONAL,wait_until='domcontentloaded',timeout=12000)
-    direct=find_national_link(page,crop)
-    if direct:return direct
-    # Some layouts expose a species select instead of a text field.
-    for sel in page.locator('select').all():
-        if not sel.is_visible():continue
-        opts=sel.locator('option').all()
-        for opt in opts:
-            if not species_matches(opt.inner_text(),crop):continue
-            v=opt.get_attribute('value') or ''
-            if not re.fullmatch(r'\d+',v):continue
-            # Verified public result URL structure; option value is the official species ID.
-            return 'https://servicio.mapa.gob.es/germenwai/ResBusVariedades.aspx?'+U.urlencode(dict(IDEspecie=v,TxtEspecie=opt.inner_text().strip(),id='es'))
-    candidates=[]
-    for field in page.locator('input:not([type]),input[type=text],input[type=search]').all():
-        if not field.is_visible():continue
-        key=' '.join(field.get_attribute(k) or '' for k in ('id','name','title','aria-label','placeholder')).lower()
-        if 'espec' in key and not any(x in key for x in ('latin','latín','latino')):candidates.append(field)
-    if len(candidates)!=1:raise ValueError('Campo de especie del MAPA no identificado de forma inequívoca')
-    field=candidates[0];field.fill(crop)
-    # Submit only the species search, not login/other forms.
-    button=None
-    for xp in ('xpath=ancestor::tr[1]','xpath=ancestor::fieldset[1]','xpath=..','xpath=../..'):
-        group=field.locator(xp)
-        if group.count()!=1:continue
-        buttons=[b for b in group.locator('input[type=submit],input[type=image],button').all() if b.is_visible()]
-        if len(buttons)==1:button=buttons[0];break
-    if button is None:raise ValueError('Botón de búsqueda de especie no identificado')
-    button.click(timeout=5000);page.wait_for_load_state('domcontentloaded',timeout=10000)
-    if 'ResBusVariedades.aspx' in page.url and species_matches(U.parse_qs(U.urlparse(page.url).query).get('TxtEspecie',[''])[0],crop):return page.url
-    direct=find_national_link(page,crop)
-    if direct:return direct
-    raise ValueError('No se localizó el listado oficial de '+crop)
+    """The MAPA diagnostic identified two input[type=button] elements in
+    ConsultaEspecie. Use the one immediately following TxtEspecie, not a
+    generic submit or a different form. The search leads to a species list."""
+    latin=next((x[2] for x in CROPS if x[0]==crop),'')
+    for query,field_name in [(crop,'TxtEspecie'),(latin,'TxtEspecieLatin')]:
+        if not query:continue
+        page.goto(NATIONAL,wait_until='domcontentloaded',timeout=12000)
+        form=page.locator('form#ConsultaEspecie')
+        field=form.locator(f'input[name="{field_name}"]')
+        if field.count()!=1:raise ValueError('Campo MAPA no identificado: '+field_name)
+        button=field.locator('xpath=following::input[@name="bt_matr1" and @type="button"][1]')
+        if button.count()!=1:raise ValueError('Botón MAPA no identificado: '+field_name)
+        field.fill(query)
+        button.click(timeout=5000)
+        try:page.wait_for_url('**/ResBus*.aspx**',timeout=10000)
+        except Exception:pass
+        page.wait_for_load_state('domcontentloaded',timeout=10000)
+        # Never construct a guessed species identifier. Follow actual links.
+        direct=find_national_link(page,crop)
+        if direct:return direct
+        if 'resbusvariedades.aspx' in page.url.lower():
+            q=U.parse_qs(U.urlparse(page.url).query)
+            if species_matches(q.get('TxtEspecie',[''])[0],crop):return safe_url(NATIONAL,page.url,'servicio.mapa.gob.es')
+        print('MAPA búsqueda',crop,query,'resultado',page.url,'enlaces',page.locator('a[href*="ResBusVariedades.aspx"]').count(),flush=True)
+    raise ValueError('No se encontró un enlace inequívoco de variedades MAPA para '+crop)
 
 def parse_eu(html,species,code):
     """Parse the public EUPVP result table by its exact column labels. National
@@ -128,21 +118,26 @@ def parse_eu(html,species,code):
     raise ValueError('Tabla de resultados UE no reconocida')
 
 def select_option(page,code):
-    matches=page.locator('select').evaluate_all("""(els,code)=>els.flatMap((e,i)=>Array.from(e.options).filter(o=>o.textContent.trim().toUpperCase().startsWith(code+':')&&o.value).map(o=>[i,o.value,o.textContent.trim()]))""",code)
-    if len(matches)!=1:raise ValueError('Especie UPOV no identificada')
-    i,value,label=matches[0];sel=page.locator('select').nth(i)
+    # PrimeFaces uses a collapsed multi-select list, not a visible select-one.
+    links=page.locator('form#filterForm').get_by_text('UPOV species',exact=True)
+    vis=[x for x in links.all() if x.is_visible()]
+    if len(vis)!=1:raise ValueError('Enlace UPOV no identificado')
+    if 'collapsed' in (vis[0].get_attribute('class') or ''):vis[0].click(timeout=5000)
+    matches=page.locator('form#filterForm select').evaluate_all("""(els,code)=>els.flatMap((e,i)=>Array.from(e.options).filter(o=>o.textContent.trim().toUpperCase().startsWith(code+':')&&/\\(AGR\\)\\s*$/i.test(o.textContent)&&o.value).map(o=>[i,o.value,o.textContent.trim()]))""",code)
+    if len(matches)!=1:raise ValueError('Especie UPOV agrícola no inequívoca: '+code)
+    i,value,label=matches[0];sel=page.locator('form#filterForm select').nth(i)
     if sel.is_visible():sel.select_option(value,timeout=5000);return
-    wrapper=sel.locator('xpath=ancestor::*[contains(concat(" ",normalize-space(@class)," ")," ui-selectonemenu ")][1]')
-    if wrapper.count()!=1:raise ValueError('Selector UE no accesible')
-    wrapper.click(timeout=5000)
-    options=page.locator('li.ui-selectonemenu-item').filter(has_text=label)
-    visible=[o for o in options.all() if o.is_visible() and (o.inner_text() or '').strip()==label]
-    if len(visible)!=1:raise ValueError('Opción UE no inequívoca')
-    visible[0].click(timeout=5000)
+    wrapper=sel.locator('xpath=ancestor::*[contains(concat(" ",normalize-space(@class)," ")," ui-selectmanymenu ") or contains(concat(" ",normalize-space(@class)," ")," ui-selectonemenu ")][1]')
+    if wrapper.count()!=1:raise ValueError('Contenedor de especie UE no identificado')
+    options=wrapper.locator('li.ui-selectlistbox-item,li.ui-selectonemenu-item').filter(has_text=label)
+    exact=[o for o in options.all() if (o.inner_text() or '').strip()==label and o.is_visible()]
+    if len(exact)!=1:raise ValueError('Opción UE no visible o no inequívoca: '+label)
+    if 'ui-state-highlight' not in (exact[0].get_attribute('class') or ''):exact[0].click(timeout=5000)
+    if value not in sel.evaluate('(e)=>Array.from(e.selectedOptions).map(o=>o.value)'):raise ValueError('La selección UPOV no quedó aplicada')
 
 def eu_index(page,species,code,deadline):
     page.goto(EU,wait_until='domcontentloaded',timeout=15000);select_option(page,code)
-    buttons=page.get_by_role('button',name='Search',exact=True).or_(page.get_by_role('link',name='Search',exact=True))
+    form=page.locator('form#filterForm');buttons=form.get_by_role('button',name='Search',exact=True).or_(form.get_by_role('link',name='Search',exact=True))
     visible=[b for b in buttons.all() if b.is_visible()]
     if len(visible)!=1:raise ValueError('Botón Search UE no identificado')
     visible[0].click(timeout=5000)
@@ -173,23 +168,30 @@ def eu_index(page,species,code,deadline):
 
 FD_CROPS=['Achicoria','Cebada','Trigo blando','Trigo duro','Remolacha forrajera','Avena','Patata','Guisante','Remolacha azucarera','Triticale','Alfalfa','Colza']
 def parse_fd(html,url=FD):
-    """Extract variety names only from the public crop groups (not news headings)."""
-    active=False;crop=None;out=[];markers={norm(x):x for x in FD_CROPS}
-    for el in html.find_all(['h1','h2','h3','h4','p','span','div','td','th','strong']):
-        if el.find(['h1','h2','h3','h4','p','span','div','td','th','strong']):continue
-        name=txt(el);k=norm(name)
-        if 'descubranuestrasvariedadesde' in k:active=True;continue
-        if not active:continue
-        if k in markers:crop=markers[k];continue
-        if el.name=='h2' and crop:
+    active=False;crop=None;out=[];markers={norm(x):x for x in FD_CROPS};seen=set()
+    for el in html.descendants:
+        if isinstance(el,Tag) and el.name=='h2' and crop:
+            name=txt(el);k=norm(name)
             if k in ('ultimasnoticias','contactenos','noticias','newsletter'):break
-            if not re.fullmatch(r"[\w À-ÿ’'®().+-]{2,65}",name) or len(name.split())>7:continue
             if k in markers or k in ('productos','variedades','masinformacion'):continue
-            link=url;a=el.find('a',href=True)
+            if not re.fullmatch(r"[\w À-ÿ’'®().+-]{2,65}",name) or len(name.split())>7:continue
+            if (crop,k) in seen:continue
+            seen.add((crop,k));link=url
+            a=el.find('a',href=True)
             if a:
                 u=U.urljoin(url,a['href']);p=U.urlparse(u)
                 if p.scheme=='https' and p.hostname in ('www.florimond-desprez.com','florimond-desprez.com','www.germicopa.com','www.sesvanderhave.com'):link=u
             out.append(commercial(name,crop,link,'Florimond Desprez Ibérica','catalogCompany65'))
+        if not isinstance(el,NavigableString) or el.parent.name in ('script','style','noscript') or type(el).__name__=='Comment':continue
+        name=str(el).strip();k=norm(name)
+        if 'descubranuestrasvariedadesde' in k:active=True;continue
+        # Crop group is verified by its following variety table header; this also
+        # works when the heading "Descubra" is split across multiple elements.
+        if k in markers:
+            if active:crop=markers[k]
+            else:
+                tail=' '.join(str(x).strip() for x in el.next_elements if isinstance(x,NavigableString) and str(x).strip())[:250]
+                if norm(tail).startswith('variedades'):active=True;crop=markers[k]
     if len(out)<10 or not any(norm(r['name'])=='farandole' and r['species']=='Cebada' for r in out):raise ValueError('No se reconoce el catálogo FD')
     return out
 
@@ -200,7 +202,7 @@ def parse_hpm(html,url=HPM):
     for el in html.descendants:
         if isinstance(el,Tag) and el.name=='img':
             alt=norm(el.get('alt',''));pending=bool(crop and ('imgdecadaficha' in alt or 'iconofichahermanosplatero' in alt));continue
-        if not isinstance(el,NavigableString) or el.parent.name in ('script','style'):continue
+        if not isinstance(el,NavigableString) or el.parent.name in ('script','style','noscript') or type(el).__name__=='Comment':continue
         s=str(el).strip();k=norm(s)
         if not s:continue
         if k in HPM_CROPS:crop=HPM_CROPS[k];pending=False;continue
