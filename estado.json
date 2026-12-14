@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "version": "2026-12-14",
+  "coverage": "partial",
+  "sources65": [
+    {
+      "id": "fertilizers",
+      "name": "Registro MAPA de fertilizantes",
+      "url": "https://servicio.mapa.gob.es/regfertiwai/ListadoFertilizantes.aspx",
+      "status": "ok",
+      "count": 1386,
+      "lastDate": "2026-12-14",
+      "detail": ""
+    },
+    {
+      "id": "lg",
+      "name": "Semillas LG",
+      "url": "https://www.lgseeds.es/",
+      "status": "previous",
+      "count": 1,
+      "lastDate": "2026-12-14",
+      "detail": "No se ha podido identificar índice LG Colza"
+    },
+    {
+      "id": "fd",
+      "name": "Florimond Desprez",
+      "url": "https://www.florimond-desprez.com/es/es/pk/produits",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "No se reconoce el catálogo FD"
+    },
+    {
+      "id": "platero",
+      "name": "Hermanos Platero Maté",
+      "url": "https://hermanosplatero.es/variedades/",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "No se reconoce el catálogo Platero Maté"
+    },
+    {
+      "id": "agroquimes",
+      "name": "Agroquimes",
+      "url": "https://www.agroquimes.es/productos.html",
+      "status": "no_individual_public_sheets",
+      "count": 0,
+      "detail": "Fabricación a medida: no se dispone de fichas individuales verificadas."
+    },
+    {
+      "id": "es-PISUM_SAT",
+      "name": "MAPA variedades · Guisante",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-TRITL",
+      "name": "MAPA variedades · Triticale",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-BETAA_VUL_GVS",
+      "name": "MAPA variedades · Remolacha azucarera",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-MEDIC_SAT",
+      "name": "MAPA variedades · Alfalfa",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-CICER_ARI",
+      "name": "MAPA variedades · Garbanzo",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-HORDE_VUL",
+      "name": "MAPA variedades · Cebada",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-BRASS_NAP_NUS",
+      "name": "MAPA variedades · Colza",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-VICIA_SAT",
+      "name": "MAPA variedades · Veza",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-TRITI_AES",
+      "name": "MAPA variedades · Trigo blando",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-TRITI_TUR_DUR",
+      "name": "MAPA variedades · Trigo duro",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-ZEAAA_MAY_GMA",
+      "name": "MAPA variedades · Maíz",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-SOLAN_TUB",
+      "name": "MAPA variedades · Patata",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-HELAN_ANN",
+      "name": "MAPA variedades · Girasol",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "es-AVENA_SAT",
+      "name": "MAPA variedades · Avena",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón de búsqueda de especie no identificado"
+    },
+    {
+      "id": "eu-PISUM_SAT",
+      "name": "Catálogo UE · Guisante",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Especie UPOV no identificada"
+    },
+    {
+      "id": "eu-TRITL",
+      "name": "Catálogo UE · Triticale",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Selector UE no accesible"
+    },
+    {
+      "id": "eu-BETAA_VUL_GVS",
+      "name": "Catálogo UE · Remolacha azucarera",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Selector UE no accesible"
+    },
+    {
+      "id": "eu-MEDIC_SAT",
+      "name": "Catálogo UE · Alfalfa",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Selector UE no accesible"
+    },
+    {
+      "id": "eu-CICER_ARI",
+      "name": "Catálogo UE · Garbanzo",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Especie UPOV no identificada"
+    },
+    {
+      "id": "eu-HORDE_VUL",
+      "name": "Catálogo UE · Cebada",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Selector UE no accesible"
+    },
+    {
+      "id": "eu-BRASS_NAP_NUS",
+      "name": "Catálogo UE · Colza",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Selector UE no accesible"
+    },
+    {
+      "id": "eu-VICIA_SAT",
+      "name": "Catálogo UE · Veza",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Selector UE no accesible"
+    },
+    {
+      "id": "eu-TRITI_AES",
+      "name": "Catálogo UE · Trigo blando",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Selector UE no accesible"
+    },
+    {
+      "id": "eu-TRITI_TUR_DUR",
+      "name": "Catálogo UE · Trigo duro",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Selector UE no accesible"
+    },
+    {
+      "id": "eu-ZEAAA_MAY_GMA",
+      "name": "Catálogo UE · Maíz",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Selector UE no accesible"
+    },
+    {
+      "id": "eu-SOLAN_TUB",
+      "name": "Catálogo UE · Patata",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Selector UE no accesible"
+    },
+    {
+      "id": "eu-HELAN_ANN",
+      "name": "Catálogo UE · Girasol",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Especie UPOV no identificada"
+    },
+    {
+      "id": "eu-AVENA_SAT",
+      "name": "Catálogo UE · Avena",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Selector UE no accesible"
+    }
+  ]
+}
