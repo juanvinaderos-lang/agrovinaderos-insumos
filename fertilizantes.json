@@ -66,38 +66,47 @@
       "detail": "Fabricación a medida: no se dispone de fichas individuales verificadas."
     },
     {
-      "id": "es-HORDE_VUL",
-      "name": "MAPA variedades · Cebada",
+      "id": "es-SOLAN_TUB",
+      "name": "MAPA variedades · Patata",
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
-      "count": 105,
+      "count": 39,
       "lastDate": "2026-12-14",
       "detail": ""
     },
     {
-      "id": "es-BRASS_NAP_NUS",
-      "name": "MAPA variedades · Colza",
+      "id": "es-HLNTS_ANN",
+      "name": "MAPA variedades · Girasol",
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
-      "count": 11,
+      "count": 140,
       "lastDate": "2026-12-14",
       "detail": ""
     },
     {
-      "id": "es-VICIA_SAT",
-      "name": "MAPA variedades · Veza",
+      "id": "es-AVENA_SAT",
+      "name": "MAPA variedades · Avena",
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
-      "count": 21,
+      "count": 22,
       "lastDate": "2026-12-14",
       "detail": ""
     },
     {
-      "id": "es-TRITL",
-      "name": "MAPA variedades · Triticale",
+      "id": "es-PISUM_SAT",
+      "name": "MAPA variedades · Guisante",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "No se encontró un enlace inequívoco de variedades MAPA para Guisante"
+    },
+    {
+      "id": "es-ZEAAA_MAY_GMA",
+      "name": "MAPA variedades · Maíz",
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
-      "count": 37,
+      "count": 261,
       "lastDate": "2026-12-14",
       "detail": ""
     },
@@ -129,6 +138,33 @@
       "detail": ""
     },
     {
+      "id": "es-HORDE_VUL",
+      "name": "MAPA variedades · Cebada",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 105,
+      "lastDate": "2026-12-14",
+      "detail": ""
+    },
+    {
+      "id": "es-BRASS_NAP_NUS",
+      "name": "MAPA variedades · Colza",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 11,
+      "lastDate": "2026-12-14",
+      "detail": ""
+    },
+    {
+      "id": "es-VICIA_SAT",
+      "name": "MAPA variedades · Veza",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 21,
+      "lastDate": "2026-12-14",
+      "detail": ""
+    },
+    {
       "id": "es-TRITI_AES",
       "name": "MAPA variedades · Trigo blando",
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
@@ -147,67 +183,17 @@
       "detail": ""
     },
     {
-      "id": "es-ZEAAA_MAY_GMA",
-      "name": "MAPA variedades · Maíz",
+      "id": "es-TRITL",
+      "name": "MAPA variedades · Triticale",
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "unavailable",
-      "count": 0,
-      "lastDate": "",
-      "detail": "Límite de tiempo MAPA"
+      "status": "ok",
+      "count": 37,
+      "lastDate": "2026-12-14",
+      "detail": ""
     },
     {
-      "id": "es-SOLAN_TUB",
-      "name": "MAPA variedades · Patata",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "pending",
-      "count": 0,
-      "lastDate": ""
-    },
-    {
-      "id": "es-HLNTS_ANN",
-      "name": "MAPA variedades · Girasol",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "pending",
-      "count": 0,
-      "lastDate": ""
-    },
-    {
-      "id": "es-AVENA_SAT",
-      "name": "MAPA variedades · Avena",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "pending",
-      "count": 0,
-      "lastDate": ""
-    },
-    {
-      "id": "es-PISUM_SAT",
-      "name": "MAPA variedades · Guisante",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "pending",
-      "count": 0,
-      "lastDate": ""
-    },
-    {
-      "id": "eu-HORDE_VUL",
-      "name": "Catálogo UE · Cebada",
-      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
-      "status": "unavailable",
-      "count": 0,
-      "lastDate": "",
-      "detail": "Botón Search UE no identificado"
-    },
-    {
-      "id": "eu-BRASS_NAP_NUS",
-      "name": "Catálogo UE · Colza",
-      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
-      "status": "unavailable",
-      "count": 0,
-      "lastDate": "",
-      "detail": "Botón Search UE no identificado"
-    },
-    {
-      "id": "eu-VICIA_SAT",
-      "name": "Catálogo UE · Veza",
+      "id": "eu-PISUM_SAT",
+      "name": "Catálogo UE · Guisante",
       "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
       "status": "unavailable",
       "count": 0,
@@ -249,6 +235,33 @@
       "count": 0,
       "lastDate": "",
       "detail": "Especie UPOV agrícola no inequívoca: CICER_ARI"
+    },
+    {
+      "id": "eu-HORDE_VUL",
+      "name": "Catálogo UE · Cebada",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón Search UE no identificado"
+    },
+    {
+      "id": "eu-BRASS_NAP_NUS",
+      "name": "Catálogo UE · Colza",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón Search UE no identificado"
+    },
+    {
+      "id": "eu-VICIA_SAT",
+      "name": "Catálogo UE · Veza",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón Search UE no identificado"
     },
     {
       "id": "eu-TRITI_AES",
@@ -298,15 +311,6 @@
     {
       "id": "eu-AVENA_SAT",
       "name": "Catálogo UE · Avena",
-      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
-      "status": "unavailable",
-      "count": 0,
-      "lastDate": "",
-      "detail": "Botón Search UE no identificado"
-    },
-    {
-      "id": "eu-PISUM_SAT",
-      "name": "Catálogo UE · Guisante",
       "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
       "status": "unavailable",
       "count": 0,
@@ -1449,6 +1453,8 @@
       "technicalRef": "https://servicio.mapa.gob.es/regfertiwai/DetalleFertilizante.aspx?clave=2970",
       "sourceDate": "2026-12-14",
       "registrationDate65": "06/04/2017",
+      "density": 1.2,
+      "nutrientDate": "2026-12-14",
       "sourceId65": "fertilizers",
       "sourceKind65": "official-fertilizer"
     },
@@ -1462,6 +1468,10 @@
       "technicalRef": "https://servicio.mapa.gob.es/regfertiwai/DetalleFertilizante.aspx?clave=2971",
       "sourceDate": "2026-12-14",
       "registrationDate65": "04/04/2017",
+      "n": 2.4,
+      "p": 1.5,
+      "k": 1.1,
+      "nutrientDate": "2026-12-14",
       "sourceId65": "fertilizers",
       "sourceKind65": "official-fertilizer"
     },
@@ -1488,6 +1498,8 @@
       "technicalRef": "https://servicio.mapa.gob.es/regfertiwai/DetalleFertilizante.aspx?clave=2976",
       "sourceDate": "2026-12-14",
       "registrationDate65": "06/07/2017",
+      "density": 0.9,
+      "nutrientDate": "2026-12-14",
       "sourceId65": "fertilizers",
       "sourceKind65": "official-fertilizer"
     },
@@ -1501,6 +1513,8 @@
       "technicalRef": "https://servicio.mapa.gob.es/regfertiwai/DetalleFertilizante.aspx?clave=2983",
       "sourceDate": "2026-12-14",
       "registrationDate65": "10/03/2017",
+      "n": 1.2,
+      "nutrientDate": "2026-12-14",
       "sourceId65": "fertilizers",
       "sourceKind65": "official-fertilizer"
     },
