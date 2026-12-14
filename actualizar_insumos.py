@@ -29,13 +29,14 @@ def fert_page(html,url):
         if not a or not name or not company: raise ValueError('Registro incompleto '+code)
         link=urllib.parse.urljoin(url,a['href'])
         if urllib.parse.urlparse(link).hostname!='servicio.mapa.gob.es' or 'DetalleFertilizante.aspx' not in link: raise ValueError('Enlace de registro inesperado')
-        result.append(dict(category='Abonos y fertilizantes',name=name,manufacturer=company,registration=code,formulation=kind,sourceUrl=link,technicalRef=link,sourceDate=TODAY))
+        result.append(dict(category='Abonos y fertilizantes',name=name,manufacturer=company,registration=code,formulation=kind,sourceUrl=link,technicalRef=link,sourceDate=TODAY,registrationDate65=regdate))
     if len(result)!=end-start+1 or not 1<=start<=end<=total<=10000: raise ValueError(f'Paginación/filas incompletas: {start}-{end}/{total}, {len(result)} filas')
     return result,start,end,total
 
 def fertilizer_index():
-    allrows=[];page=0;total=None
+    allrows=[];page=0;total=None;deadline=time.monotonic()+300
     while True:
+        if time.monotonic()>deadline:raise TimeoutError('Límite de tiempo fertilizantes')
         url=FERT+'?Page='+str(page)
         rows,start,end,t=fert_page(soup(url),url)
         if start!=len(allrows)+1 or total not in (None,t): raise ValueError('El listado cambió durante la descarga')
@@ -48,16 +49,25 @@ def fertilizer_index():
     return allrows
 
 def parse_nutrients(html):
-    # Only the Total (%) column of explicitly named nutrient rows, never derive from name.
-    out={}; labels={'n':r'nitrogeno\s*\(n\)\s*total','p':r'anhidrido fosforico\s*\(p2o5\)','k':r'oxido de potasio\s*\(k2o\)','density':r'densidad\s*\(kg/litro\)'}
+    # Use explicit Total (%) column; density only from a named kg/L row.
     import unicodedata
     def clean(x):return ''.join(c for c in unicodedata.normalize('NFD',x.lower()) if unicodedata.category(c)!='Mn')
-    for tr in html.find_all('tr'):
-        cells=tr.find_all(['td','th'],recursive=False)
-        if len(cells)<2:continue
-        label=clean(text(cells[0]));val=text(cells[1]).replace(',','.')
-        for k,pat in labels.items():
-            if re.fullmatch(pat,label) and re.fullmatch(r'\d+(?:\.\d+)?',val):
+    labels={'n':r'nitrogeno\s*\(n\)\s*total','p':r'anhidrido fosforico\s*\(p2o5\)','k':r'oxido de potasio\s*\(k2o\)','density':r'densidad\s*\(kg/litro\)'};out={}
+    for table in html.find_all('table'):
+        totalcol=None
+        for tr in table.find_all('tr'):
+            if tr.find_parent('table') is not table:continue
+            cells=tr.find_all(['td','th'],recursive=False)
+            if len(cells)<2:continue
+            vals=[clean(text(c)) for c in cells]
+            for i,v in enumerate(vals):
+                if re.fullmatch(r'total\s*\(\s*%\s*\)',v):totalcol=i
+            for k,pat in labels.items():
+                if not re.fullmatch(pat,vals[0]):continue
+                col=1 if k=='density' and len(cells)==2 else totalcol
+                if col is None or col>=len(cells) or col==0:continue
+                val=text(cells[col]).replace(',','.')
+                if not re.fullmatch(r'\d+(?:\.\d+)?',val):continue
                 n=float(val)
                 if (k=='density' and 0<n<=5) or (k!='density' and 0<=n<=100):out[k]=n
     return out
@@ -80,31 +90,99 @@ def lg_index():
         time.sleep(.4)
     return out
 
-def main():
-    base=json.loads((ROOT/'base.json').read_text(encoding='utf-8'))['rows'];old=json.loads((ROOT/'insumos.json').read_text(encoding='utf-8')) if (ROOT/'insumos.json').exists() else {'rows':[]}; prior=old['rows'];
-    oldfert={r['registration']:r for r in prior if r.get('registration') and r.get('sourceUrl','').startswith('https://servicio.mapa.gob.es/regfertiwai/')}; status={};
-    try:
-        fert=fertilizer_index();status['fertilizers']='ok'
-        # Bounded enrichment; retained only for an identical official identity, refreshed progressively.
-        for r in fert:
-            prev=oldfert.get(r['registration'],{})
-            if all(prev.get(k)==r.get(k) for k in ('name','manufacturer','formulation','sourceUrl')):
-                for k in ('n','p','k','density','nutrientDate'):
-                    if k in prev:r[k]=prev[k]
-        for r in sorted(fert,key=lambda r:r.get('nutrientDate',''))[:30]:
-            try:
-                detail=parse_nutrients(soup(r['sourceUrl']));r.update(detail);r['nutrientDate']=TODAY
-            except Exception as e: print('Ficha pendiente:',r['registration'],str(e),file=sys.stderr)
-            time.sleep(.4)
-    except Exception as e:
-        print('Registro abonos no actualizado:',e,file=sys.stderr);fert=[r for r in prior if r.get('registration') in oldfert];status['fertilizers']='previous'
-    try: seeds=lg_index();status['seeds']='ok'
-    except Exception as e:
-        print('Índice LG no actualizado:',e,file=sys.stderr);seeds=[r for r in prior if r.get('category')=='Semillas'];status['seeds']='previous'
-    if all(v=='previous' for v in status.values()):raise SystemExit('No se pudo actualizar ninguna fuente; se conserva el último catálogo.')
+from variedades65 import (NATIONAL,EU,FD,HPM,AGRO,CROPS,parse_fd,parse_hpm,discover_national,national_pages,eu_index,species_matches,norm)
+
+def source_id(r):
+    if r.get('sourceId65'):return r['sourceId65']
+    u=r.get('sourceUrl','')
+    if r.get('registration') and 'servicio.mapa.gob.es/regfertiwai/' in u:return 'fertilizers'
+    if 'www.lgseeds.es/cultivos/' in u:return 'lg'
+    return 'initial'
+
+def merge_rows(rows):
     merged={}
-    for r in base+fert+seeds:
-        key=(r['category'],r['name'].casefold(),r.get('registration',''),r.get('manufacturer','').casefold());merged[key]={**merged.get(key,{}),**r}
-    data={'schema':1,'version':TODAY,'coverage':'partial','status':status,'rows':list(merged.values())}
-    tmp=ROOT/'insumos.tmp';tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');tmp.replace(ROOT/'insumos.json');print('Registros publicados:',len(merged),status)
+    for r in rows:
+        k=tuple(norm(r.get(x,'')) for x in ('category','name','species','registration','registryCountry65','manufacturer','catalogCompany65','distributor','producer','sourceKind65'))
+        merged[k]={**merged.get(k,{}),**r}
+    return list(merged.values())
+
+def run_sources(base,old):
+    prior=old.get('rows',[]);previous={};results=[];status=[];success=0
+    for r in prior:previous.setdefault(source_id(r),[]).append(r)
+    def source(id,label,url,fn,kind):
+        nonlocal success
+        try:
+            rows=fn()
+            if not rows:raise ValueError('Fuente sin filas verificables')
+            rows=[{**r,'sourceId65':id,'sourceKind65':kind} for r in rows];state='ok';success+=1;err=''
+        except Exception as e:
+            rows=[{**r,'sourceId65':id,'sourceKind65':kind} for r in previous.get(id,[])];state='previous' if rows else 'unavailable';err=str(e)[:250];print(f'::warning::{label}: {err}',file=sys.stderr)
+        results.extend(rows);status.append(dict(id=id,name=label,url=url,status=state,count=len(rows),lastDate=max((r.get('sourceDate','') for r in rows),default=''),detail=err));return rows
+    def fert():
+        rows=fertilizer_index();before={r.get('registration'):r for r in previous.get('fertilizers',[])}
+        for r in rows:
+            p=before.get(r['registration'],{})
+            if all(p.get(k)==r.get(k) for k in ('name','manufacturer','formulation','sourceUrl')):
+                for k in ('n','p','k','density','nutrientDate'):
+                    if k in p:r[k]=p[k]
+        until=time.monotonic()+70
+        for r in sorted(rows,key=lambda x:x.get('nutrientDate',''))[:30]:
+            if time.monotonic()>until:break
+            try:
+                d=parse_nutrients(soup(r['sourceUrl']))
+                if d:
+                    for k in ('n','p','k','density'):r.pop(k,None)
+                    r.update(d);r['nutrientDate']=TODAY
+            except Exception as e: print('Ficha pendiente:',r['registration'],str(e),file=sys.stderr)
+            time.sleep(.25)
+        return rows
+    source('fertilizers','Registro MAPA de fertilizantes',FERT,fert,'official-fertilizer')
+    source('lg','Semillas LG','https://www.lgseeds.es/',lg_index,'commercial')
+    source('fd','Florimond Desprez',FD,lambda:parse_fd(soup(FD)),'commercial')
+    source('platero','Hermanos Platero Maté',HPM,lambda:parse_hpm(soup(HPM)),'commercial')
+    status.append(dict(id='agroquimes',name='Agroquimes',url=AGRO,status='no_individual_public_sheets',count=0,detail='Fabricación a medida: no se dispone de fichas individuales verificadas.'))
+    # Each crop is a separate snapshot. Rotate the first crop to progressively expand coverage.
+    week=datetime.date.today().isocalendar().week; order=CROPS[week%len(CROPS):]+CROPS[:week%len(CROPS)]
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True);page=browser.new_page();page.set_default_timeout(5000)
+            for prefix,label,url,kind in [('es','MAPA variedades',NATIONAL,'official-es'),('eu','Catálogo UE',EU,'official-eu')]:
+                until=time.monotonic()+180
+                for crop,code,latin in order:
+                    sid=prefix+'-'+code
+                    if time.monotonic()>until:
+                        rows=previous.get(sid,[]);results.extend(rows);status.append(dict(id=sid,name=label+' · '+crop,url=url,status='previous' if rows else 'pending',count=len(rows),lastDate=max((r.get('sourceDate','') for r in rows),default='')));continue
+                    def getcrop():
+                        limit=min(until,time.monotonic()+65)
+                        if prefix=='eu':return eu_index(page,crop,code,limit)
+                        first=discover_national(page,crop);rows=national_pages(first,soup,limit)
+                        if any(not species_matches(r['species'],crop) for r in rows):raise ValueError('Especie MAPA no coincide con la solicitada')
+                        return rows
+                    source(sid,label+' · '+crop,url,getcrop,kind)
+            browser.close()
+    except Exception as e:
+        print('::warning::Navegador de registros no disponible: '+str(e)[:200],file=sys.stderr)
+        done={s['id'] for s in status}
+        for prefix,label,url in [('es','MAPA variedades',NATIONAL),('eu','Catálogo UE',EU)]:
+            for crop,code,_ in CROPS:
+                sid=prefix+'-'+code
+                if sid in done:continue
+                rows=previous.get(sid,[]);results.extend(rows);status.append(dict(id=sid,name=label+' · '+crop,url=url,status='previous' if rows else 'unavailable',count=len(rows),lastDate=max((r.get('sourceDate','') for r in rows),default='')))
+    # Preserve unidentified legacy public entries; never erase last good source on errors.
+    initial=merge_rows(previous.get('initial',[])+base['rows'])
+    rows=merge_rows(initial+results)
+    if not success:raise RuntimeError('No se actualizó ninguna fuente; no se sustituye el catálogo anterior')
+    if not rows or len(rows)>100000:raise ValueError('Tamaño del índice no válido')
+    return dict(schema=1,version=TODAY,coverage='partial',sources65=status,rows=rows)
+
+def main():
+    base=json.loads((ROOT/'base65.json').read_text(encoding='utf-8'));old=json.loads((ROOT/'insumos.json').read_text(encoding='utf-8')) if (ROOT/'insumos.json').exists() else {'rows':[]}
+    data=run_sources(base,old)
+    categories={'semillas.json':lambda r:r.get('sourceKind65') in ('official-es','official-eu'),'fertilizantes.json':lambda r:r.get('sourceKind65')=='official-fertilizer','fabricantes.json':lambda r:r.get('sourceKind65') not in ('official-es','official-eu','official-fertilizer')}
+    files={'insumos.json':data,'estado.json':{k:v for k,v in data.items() if k!='rows'}}
+    for name,pred in categories.items():files[name]={**data,'rows':[r for r in data['rows'] if pred(r)]}
+    for name,obj in files.items():(ROOT/(name+'.tmp')).write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8')
+    for name in files:(ROOT/(name+'.tmp')).replace(ROOT/name)
+    print('Registros publicados:',len(data['rows']));print(json.dumps(data['sources65'],ensure_ascii=False))
 if __name__=='__main__':main()
