@@ -1,0 +1,60 @@
+name: Diagnosticar fuentes de semillas
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0 beautifulsoup4==4.13.4
+      - run: python -m playwright install --with-deps chromium
+      - name: Inspeccionar fuentes públicas (sin modificar catálogos)
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          from playwright.sync_api import sync_playwright
+          from bs4 import BeautifulSoup
+          sites = {
+              'MAPA': 'https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es',
+              'UE': 'https://ec.europa.eu/food/plant-variety-portal/index.xhtml',
+              'Florimond Desprez': 'https://www.florimond-desprez.com/es/es/pk/produits',
+              'Hermanos Platero Mate': 'https://hermanosplatero.es/variedades/',
+              'LG Colza': 'https://www.lgseeds.es/cultivos/colza/',
+          }
+          def print_json(obj):
+              print(json.dumps(obj, ensure_ascii=False, indent=2))
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(headless=True)
+              for name, url in sites.items():
+                  print('\n==========', name, '==========', flush=True)
+                  page = browser.new_page()
+                  try:
+                      response = page.goto(url, wait_until='domcontentloaded', timeout=20000)
+                      page.wait_for_timeout(2000)
+                      print('HTTP:', response.status if response else None, 'URL:', page.url, 'Título:', page.title())
+                      if name in ('MAPA','UE'):
+                          print_json(page.evaluate('''() => Array.from(document.querySelectorAll('input:not([type=hidden]), select, button, a[onclick], a[role=button]')).slice(0,100).map(e => ({tag:e.tagName,id:e.id,name:e.name||'',type:e.type||'',text:(e.innerText||e.getAttribute('alt')||e.getAttribute('aria-label')||e.getAttribute('title')||'').trim().slice(0,100),visible:!!(e.offsetWidth||e.offsetHeight||e.getClientRects().length),className:String(e.className||''),parent:(e.parentElement?.id||'')+' '+String(e.parentElement?.className||''),ancestors:Array.from((function*(x){for(let i=0;x&&i<5;i++,x=x.parentElement)yield x})(e.parentElement)).map(x=>[x.tagName,x.id,String(x.className||'').slice(0,100)]),options:e.tagName==='SELECT'?Array.from(e.options).filter(o=>/HORDE|BRASS_NAP|VICIA_SAT|cebada|colza|veza|agricultural/i.test(o.textContent)).slice(0,12).map(o=>({text:o.textContent.trim(),value:o.value})):undefined}))'''))
+                      else:
+                          html = BeautifulSoup(page.content(),'html.parser')
+                          print('Cabeceras:', [h.get_text(' ',strip=True)[:100] for h in html.select('h1,h2,h3,h4')][:75])
+                          print('Imágenes con alt:', [i.get('alt','')[:100] for i in html.select('img[alt]')][:35])
+                          print('Enlaces de variedades:', [(a.get_text(' ',strip=True)[:100],a.get('href','')[:250]) for a in html.select('a[href]') if any(k in (a.get_text(' ',strip=True)+' '+a.get('href','')).lower() for k in ('farandole','prontivesa','armada','variedad','colza','cebada'))][:35])
+                          print('Texto inicial:', page.locator('body').inner_text()[:2500])
+                          try:
+                              req = urllib.request.Request(url,headers={'User-Agent':'AGROVINADEROS public catalogue/6.2 (weekly index)','Accept':'text/html'})
+                              with urllib.request.urlopen(req,timeout=20) as r:
+                                  raw = BeautifulSoup(r.read(4*1024*1024),'html.parser')
+                                  print('HTTP directo:',r.status,'URL:',r.url,'Título:',raw.title.get_text(strip=True) if raw.title else '', 'Cabeceras:',[h.get_text(' ',strip=True)[:100] for h in raw.select('h1,h2,h3,h4')][:20])
+                          except Exception as exc:
+                              print('HTTP directo:',type(exc).__name__,str(exc)[:300])
+                  except Exception as exc:
+                      print('Error:',type(exc).__name__,str(exc)[:400])
+                  finally:
+                      page.close()
+              browser.close()
+          PY
