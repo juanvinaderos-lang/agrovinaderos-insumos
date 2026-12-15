@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026-12-14",
+  "version": "2026-12-15",
   "coverage": "partial",
   "sources65": [
     {
@@ -8,8 +8,8 @@
       "name": "Registro MAPA de fertilizantes",
       "url": "https://servicio.mapa.gob.es/regfertiwai/ListadoFertilizantes.aspx",
       "status": "ok",
-      "count": 1386,
-      "lastDate": "2026-12-14",
+      "count": 1385,
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -18,7 +18,7 @@
       "url": "https://www.lgseeds.es/cultivos/colza/",
       "status": "ok",
       "count": 13,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -27,7 +27,7 @@
       "url": "https://www.lgseeds.es/cultivos/maiz-grano/",
       "status": "ok",
       "count": 28,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -36,7 +36,7 @@
       "url": "https://www.lgseeds.es/cultivos/girasol/",
       "status": "ok",
       "count": 27,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -66,33 +66,6 @@
       "detail": "Fabricación a medida: no se dispone de fichas individuales verificadas."
     },
     {
-      "id": "es-SOLAN_TUB",
-      "name": "MAPA variedades · Patata",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 39,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
-      "id": "es-HLNTS_ANN",
-      "name": "MAPA variedades · Girasol",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 140,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
-      "id": "es-AVENA_SAT",
-      "name": "MAPA variedades · Avena",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 22,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
       "id": "es-PISUM_SAT",
       "name": "MAPA variedades · Guisante",
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
@@ -102,39 +75,12 @@
       "detail": "No se encontró un enlace inequívoco de variedades MAPA para Guisante"
     },
     {
-      "id": "es-ZEAAA_MAY_GMA",
-      "name": "MAPA variedades · Maíz",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 261,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
-      "id": "es-BETAA_VUL_GVS",
-      "name": "MAPA variedades · Remolacha azucarera",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 215,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
-      "id": "es-MEDIC_SAT",
-      "name": "MAPA variedades · Alfalfa",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 20,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
       "id": "es-CICER_ARI",
       "name": "MAPA variedades · Garbanzo",
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 30,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -143,7 +89,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 105,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -152,7 +98,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 11,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -161,7 +107,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 21,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -170,7 +116,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 202,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -179,7 +125,43 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 87,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-ZEAAA_MAY_GMA",
+      "name": "MAPA variedades · Maíz",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 261,
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-SOLAN_TUB",
+      "name": "MAPA variedades · Patata",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 39,
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-HLNTS_ANN",
+      "name": "MAPA variedades · Girasol",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 140,
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-AVENA_SAT",
+      "name": "MAPA variedades · Avena",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 22,
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -188,7 +170,25 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 37,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-BETAA_VUL_GVS",
+      "name": "MAPA variedades · Remolacha azucarera",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 215,
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-MEDIC_SAT",
+      "name": "MAPA variedades · Alfalfa",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 20,
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -2434,7 +2434,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-constructor-cl/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-constructor-cl/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2446,7 +2446,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-carlton-cl/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-carlton-cl/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2458,7 +2458,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-crypto-cl/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-crypto-cl/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2470,7 +2470,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-architect/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-architect/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2482,7 +2482,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-aviron/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-aviron/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2494,7 +2494,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-calvin-cl/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-calvin-cl/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2506,7 +2506,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-ambassador/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-ambassador/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2518,7 +2518,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-adrenalin/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-adrenalin/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2530,7 +2530,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-artemis/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-artemis/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2542,7 +2542,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-armada/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-armada/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2554,7 +2554,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-aphrodite/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-aphrodite/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2566,7 +2566,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-adamant/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-adamant/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2578,7 +2578,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/colza/lg-atlas/",
       "technicalRef": "https://www.lgseeds.es/cultivos/colza/lg-atlas/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-colza",
       "sourceKind65": "commercial"
     },
@@ -2590,7 +2590,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-700/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-700/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2602,7 +2602,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-705-yg/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-705-yg/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2614,7 +2614,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-600/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-600/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2626,7 +2626,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-669/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-669/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2638,7 +2638,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-685/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-685/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2650,7 +2650,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-621/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-621/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2662,7 +2662,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-695/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-695/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2674,7 +2674,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31325-limagold/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31325-limagold/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2686,7 +2686,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-642/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-642/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2698,7 +2698,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-630/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-630/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2710,7 +2710,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-545/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-545/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2722,7 +2722,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-558/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-558/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2734,7 +2734,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-538/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-538/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2746,7 +2746,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-530-limacelo/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-530-limacelo/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2758,7 +2758,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-34-90/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-34-90/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2770,7 +2770,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-475/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-475/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2782,7 +2782,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-400/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-400/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2794,7 +2794,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-455/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-455/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2806,7 +2806,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-440-limodor/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-440-limodor/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2818,7 +2818,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-388/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-388/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2830,7 +2830,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-369/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-369/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2842,7 +2842,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-555/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-555/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2854,7 +2854,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31710-yg/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31710-yg/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2866,7 +2866,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-690-yg/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-690-yg/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2878,7 +2878,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-601-yg/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-601-yg/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2890,7 +2890,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-569-yg/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-569-yg/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2902,7 +2902,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-490-yg/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-30-490-yg/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2914,7 +2914,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-662/",
       "technicalRef": "https://www.lgseeds.es/cultivos/maiz-grano/lg-31-662/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-maiz-grano",
       "sourceKind65": "commercial"
     },
@@ -2926,7 +2926,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-272-novedad/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-272-novedad/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -2938,7 +2938,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-300/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-300/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -2950,7 +2950,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-467/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-467/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -2962,7 +2962,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-465/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-465/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -2974,7 +2974,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-625/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-625/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -2986,7 +2986,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-56-04-ho/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-56-04-ho/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -2998,7 +2998,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-54-92-ho-cl/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-54-92-ho-cl/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3010,7 +3010,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-648/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-648/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3022,7 +3022,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-531-clp/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-531-clp/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3034,7 +3034,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-487-clp/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-487-clp/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3046,7 +3046,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-540-clp/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-540-clp/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3058,7 +3058,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-689-sx/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-689-sx/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3070,7 +3070,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-459-sx/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-459-sx/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3082,7 +3082,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-779-sx/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-779-sx/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3094,7 +3094,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-480/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-480/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3106,7 +3106,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-54-85/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-54-85/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3118,7 +3118,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-450/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-450/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3130,7 +3130,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-455-clp/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-455-clp/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3142,7 +3142,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-514/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-514/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3154,7 +3154,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-500/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-500/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3166,7 +3166,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-510/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-510/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3178,7 +3178,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-54-63-cl/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-54-63-cl/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3190,7 +3190,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-58-390/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-58-390/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3202,7 +3202,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-449-sx/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-449-sx/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3214,7 +3214,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-479-sx/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-479-sx/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3226,7 +3226,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-50-549-sx/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-50-549-sx/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     },
@@ -3238,7 +3238,7 @@
       "manufacturer": "Semillas LG",
       "sourceUrl": "https://www.lgseeds.es/cultivos/girasol/lg-59-580-sx/",
       "technicalRef": "https://www.lgseeds.es/cultivos/girasol/lg-59-580-sx/",
-      "sourceDate": "2026-12-14",
+      "sourceDate": "2026-12-15",
       "sourceId65": "lg-girasol",
       "sourceKind65": "commercial"
     }

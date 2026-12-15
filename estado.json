@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026-12-14",
+  "version": "2026-12-15",
   "coverage": "partial",
   "sources65": [
     {
@@ -8,8 +8,8 @@
       "name": "Registro MAPA de fertilizantes",
       "url": "https://servicio.mapa.gob.es/regfertiwai/ListadoFertilizantes.aspx",
       "status": "ok",
-      "count": 1386,
-      "lastDate": "2026-12-14",
+      "count": 1385,
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -18,7 +18,7 @@
       "url": "https://www.lgseeds.es/cultivos/colza/",
       "status": "ok",
       "count": 13,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -27,7 +27,7 @@
       "url": "https://www.lgseeds.es/cultivos/maiz-grano/",
       "status": "ok",
       "count": 28,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -36,7 +36,7 @@
       "url": "https://www.lgseeds.es/cultivos/girasol/",
       "status": "ok",
       "count": 27,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -66,33 +66,6 @@
       "detail": "Fabricación a medida: no se dispone de fichas individuales verificadas."
     },
     {
-      "id": "es-SOLAN_TUB",
-      "name": "MAPA variedades · Patata",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 39,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
-      "id": "es-HLNTS_ANN",
-      "name": "MAPA variedades · Girasol",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 140,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
-      "id": "es-AVENA_SAT",
-      "name": "MAPA variedades · Avena",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 22,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
       "id": "es-PISUM_SAT",
       "name": "MAPA variedades · Guisante",
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
@@ -102,39 +75,12 @@
       "detail": "No se encontró un enlace inequívoco de variedades MAPA para Guisante"
     },
     {
-      "id": "es-ZEAAA_MAY_GMA",
-      "name": "MAPA variedades · Maíz",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 261,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
-      "id": "es-BETAA_VUL_GVS",
-      "name": "MAPA variedades · Remolacha azucarera",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 215,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
-      "id": "es-MEDIC_SAT",
-      "name": "MAPA variedades · Alfalfa",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 20,
-      "lastDate": "2026-12-14",
-      "detail": ""
-    },
-    {
       "id": "es-CICER_ARI",
       "name": "MAPA variedades · Garbanzo",
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 30,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -143,7 +89,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 105,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -152,7 +98,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 11,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -161,7 +107,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 21,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -170,7 +116,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 202,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -179,7 +125,43 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 87,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-ZEAAA_MAY_GMA",
+      "name": "MAPA variedades · Maíz",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 261,
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-SOLAN_TUB",
+      "name": "MAPA variedades · Patata",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 39,
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-HLNTS_ANN",
+      "name": "MAPA variedades · Girasol",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 140,
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-AVENA_SAT",
+      "name": "MAPA variedades · Avena",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 22,
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
@@ -188,7 +170,25 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 37,
-      "lastDate": "2026-12-14",
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-BETAA_VUL_GVS",
+      "name": "MAPA variedades · Remolacha azucarera",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 215,
+      "lastDate": "2026-12-15",
+      "detail": ""
+    },
+    {
+      "id": "es-MEDIC_SAT",
+      "name": "MAPA variedades · Alfalfa",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 20,
+      "lastDate": "2026-12-15",
       "detail": ""
     },
     {
