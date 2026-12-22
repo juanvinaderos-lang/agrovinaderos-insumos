@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026-12-15",
+  "version": "2026-12-22",
   "coverage": "partial",
   "sources65": [
     {
@@ -8,8 +8,8 @@
       "name": "Registro MAPA de fertilizantes",
       "url": "https://servicio.mapa.gob.es/regfertiwai/ListadoFertilizantes.aspx",
       "status": "ok",
-      "count": 1385,
-      "lastDate": "2026-12-15",
+      "count": 1387,
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -18,7 +18,7 @@
       "url": "https://www.lgseeds.es/cultivos/colza/",
       "status": "ok",
       "count": 13,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -27,7 +27,7 @@
       "url": "https://www.lgseeds.es/cultivos/maiz-grano/",
       "status": "ok",
       "count": 28,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -36,7 +36,7 @@
       "url": "https://www.lgseeds.es/cultivos/girasol/",
       "status": "ok",
       "count": 27,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -75,21 +75,12 @@
       "detail": "No se encontró un enlace inequívoco de variedades MAPA para Guisante"
     },
     {
-      "id": "es-CICER_ARI",
-      "name": "MAPA variedades · Garbanzo",
-      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
-      "status": "ok",
-      "count": 30,
-      "lastDate": "2026-12-15",
-      "detail": ""
-    },
-    {
       "id": "es-HORDE_VUL",
       "name": "MAPA variedades · Cebada",
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 105,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -98,7 +89,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 11,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -107,7 +98,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 21,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -116,7 +107,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 202,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -125,7 +116,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 87,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -134,7 +125,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 261,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -143,7 +134,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 39,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -152,7 +143,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 140,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -161,7 +152,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 22,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -170,7 +161,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 37,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -179,7 +170,7 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 215,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
@@ -188,17 +179,17 @@
       "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
       "status": "ok",
       "count": 20,
-      "lastDate": "2026-12-15",
+      "lastDate": "2026-12-22",
       "detail": ""
     },
     {
-      "id": "eu-PISUM_SAT",
-      "name": "Catálogo UE · Guisante",
-      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
-      "status": "unavailable",
-      "count": 0,
-      "lastDate": "",
-      "detail": "Botón Search UE no identificado"
+      "id": "es-CICER_ARI",
+      "name": "MAPA variedades · Garbanzo",
+      "url": "https://servicio.mapa.gob.es/germenwai/BusRegVar.aspx?id=es",
+      "status": "ok",
+      "count": 30,
+      "lastDate": "2026-12-22",
+      "detail": ""
     },
     {
       "id": "eu-TRITL",
@@ -311,6 +302,15 @@
     {
       "id": "eu-AVENA_SAT",
       "name": "Catálogo UE · Avena",
+      "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
+      "status": "unavailable",
+      "count": 0,
+      "lastDate": "",
+      "detail": "Botón Search UE no identificado"
+    },
+    {
+      "id": "eu-PISUM_SAT",
+      "name": "Catálogo UE · Guisante",
       "url": "https://ec.europa.eu/food/plant-variety-portal/index.xhtml",
       "status": "unavailable",
       "count": 0,
